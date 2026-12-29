@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Daniel Abellán Cid | CV · Desarrollador Backend y DevOps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..500&amp;family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@600..700&amp;display=swap">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -24,24 +27,24 @@
     </header>
 
     <main>
-        <section>
+        <section class="perfil">
             <h2>Perfil profesional</h2>
             <p>
                 Desarrollador backend con experiencia en la Administración pública,
                 especializado en PHP, MySQL y sistemas de autenticación. He diseñado
                 y desarrollado de forma autónoma una solución de autenticación y
-                autogestión en producción para 4.500 usuarios. Mi curiosidad y
+                autogestión en producción para <strong>4.500 usuarios</strong>. Mi curiosidad y
                 capacidad de aprendizaje me impulsan a profundizar en la automatización,
                 la infraestructura y las prácticas DevOps.
             </p>
         </section>
 
-        <section>
+        <section class="experiencia">
             <h2>Experiencia profesional</h2>
             <article>
                 <h3>Desarrollador web</h3>
                 <p>Ministerio del Interior</p>
-                <p><time datetime="2025-05">Mayo de 2025</time> – actualidad</p>
+                <p class="periodo"><time datetime="2025-05">Mayo de 2025</time> – actualidad</p>
                 <ul>
                     <li>Diseñar y desarrollar de forma autónoma un sistema de autenticación y autogestión para 4.500 usuarios.</li>
                     <li>Implementar un sistema de inicio de sesión único (SSO) con certificados digitales y doble factor de autenticación.</li>
@@ -54,7 +57,7 @@
             <article>
                 <h3>Monitor y <span lang="en">chaperone</span></h3>
                 <p>She Herencia S.L.</p>
-                <p><time datetime="2022-08">Agosto de 2022</time> – actualidad · Campañas de verano</p>
+                <p class="periodo"><time datetime="2022-08">Agosto de 2022</time> – actualidad · Campañas de verano</p>
                 <ul>
                     <li>Acompañar y orientar a estudiantes del programa de becas de la Fundación Amancio Ortega en sus desplazamientos a Estados Unidos y Canadá.</li>
                     <li>Proporcionar apoyo personal y facilitar la comunicación intercultural en inglés.</li>
@@ -64,7 +67,7 @@
             <article>
                 <h3>Consultor</h3>
                 <p>INECO S.A.</p>
-                <p><time datetime="2019-10">Octubre de 2019</time> – <time datetime="2020-07">julio de 2020</time></p>
+                <p class="periodo"><time datetime="2019-10">Octubre de 2019</time> – <time datetime="2020-07">julio de 2020</time></p>
                 <ul>
                     <li>Automatizar la elaboración de cuadros de mando mediante Excel y reducir el plazo de 21 días a entre 5 y 7 días.</li>
                     <li>Gestionar el sistema de calidad, analizar datos y prestar soporte técnico mediante tickets.</li>
@@ -72,30 +75,40 @@
             </article>
         </section>
 
-        <section>
+        <section class="proyectos">
             <h2>Proyectos destacados</h2>
             <article>
                 <h3>JANUS · Automatización de equipos</h3>
-                <p>PowerShell · WPF · Windows · WinGet</p>
+                <ul class="tecnologias">
+                    <li>PowerShell</li>
+                    <li>WPF</li>
+                    <li>Windows</li>
+                    <li>WinGet</li>
+                </ul>
                 <ul>
                     <li>Desarrollar una herramienta para automatizar la preparación y configuración de equipos Windows.</li>
                     <li>Integrar en una interfaz gráfica la instalación de aplicaciones, la importación de certificados y la actualización de software.</li>
                 </ul>
-                <p>
-                    <a href="https://daniabe98.github.io/proyectos/janus-web/">Demo de JANUS</a> ·
+                <p class="enlaces-proyecto">
+                    <a href="https://daniabe98.github.io/proyectos/janus-web/">Demo de JANUS</a>
                     <a href="https://github.com/daniabe98/JanusWEB">Código de la demo en GitHub</a>
                 </p>
             </article>
 
             <article>
                 <h3>RELAY · Simulación de infraestructura cloud</h3>
-                <p>HTML5 · CSS3 · JavaScript · SVG</p>
+                <ul class="tecnologias">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>SVG</li>
+                </ul>
                 <ul>
                     <li>Diseñar una plataforma interactiva que simula el despliegue de aplicaciones en la nube.</li>
                     <li>Implementar una terminal interactiva y un panel que simula el uso de CPU con tres perfiles de carga.</li>
                 </ul>
-                <p>
-                    <a href="https://daniabe98.github.io/RELAY/">Demo de RELAY</a> ·
+                <p class="enlaces-proyecto">
+                    <a href="https://daniabe98.github.io/RELAY/">Demo de RELAY</a>
                     <a href="https://github.com/daniabe98/RELAY">Código de RELAY en GitHub</a>
                 </p>
             </article>
@@ -103,12 +116,12 @@
     </main>
 
     <aside aria-label="Formación y competencias">
-        <section>
+        <section class="formacion">
             <h2>Formación académica</h2>
             <ul>
                 <li>
                     <h3>Técnico Superior en Desarrollo de Aplicaciones Web (DAW)</h3>
-                    <p>VigaraFP · En curso</p>
+                    <p>VigaraFP · <strong>En curso</strong></p>
                     <p><time datetime="2025">2025</time> – <time datetime="2027">2027</time></p>
                 </li>
                 <li>
@@ -119,44 +132,89 @@
             </ul>
         </section>
 
-        <section>
+        <section class="habilidades">
             <h2>Habilidades técnicas</h2>
             <dl>
                 <dt>Backend</dt>
-                <dd>PHP, Python, POO, PDO</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>PHP</li>
+                        <li>Python</li>
+                        <li>POO</li>
+                        <li>PDO</li>
+                    </ul>
+                </dd>
 
                 <dt>Frontend</dt>
-                <dd>HTML5, CSS3, JavaScript, Bootstrap</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>Bootstrap</li>
+                    </ul>
+                </dd>
 
                 <dt>Bases de datos</dt>
-                <dd>MySQL, SQL</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>MySQL</li>
+                        <li>SQL</li>
+                    </ul>
+                </dd>
 
                 <dt>Control de versiones e integración continua</dt>
-                <dd>Git, Gitea, Gitea Actions, CI/CD</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>Git</li>
+                        <li>Gitea</li>
+                        <li>Gitea Actions</li>
+                        <li>CI/CD</li>
+                    </ul>
+                </dd>
 
                 <dt>Sistemas y automatización</dt>
-                <dd>Docker, Linux, PowerShell</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>Docker</li>
+                        <li>Linux</li>
+                        <li>PowerShell</li>
+                    </ul>
+                </dd>
 
                 <dt>Arquitectura y calidad</dt>
-                <dd>Arquitectura por capas, Clean Code</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>Arquitectura por capas</li>
+                        <li>Clean Code</li>
+                    </ul>
+                </dd>
 
                 <dt>Seguridad</dt>
-                <dd>SSO, autenticación multifactor, certificados digitales</dd>
+                <dd>
+                    <ul class="tecnologias">
+                        <li>SSO</li>
+                        <li>autenticación multifactor</li>
+                        <li>certificados digitales</li>
+                    </ul>
+                </dd>
             </dl>
         </section>
 
-        <section>
+        <section class="idiomas">
             <h2>Idiomas</h2>
             <dl>
                 <dt>Español</dt>
                 <dd>Nativo</dd>
 
                 <dt>Inglés</dt>
-                <dd>C1 · Cambridge English First</dd>
+                <dd>C1</dd>
+                <dd>Cambridge English First</dd>
                 <dd>Beca de la Fundación Amancio Ortega y estancia académica en Ontario, Canadá.</dd>
 
                 <dt>Alemán</dt>
-                <dd>A2 · Escuela Oficial de Idiomas</dd>
+                <dd>A2</dd>
+                <dd>Escuela Oficial de Idiomas</dd>
             </dl>
         </section>
     </aside>

@@ -1,0 +1,565 @@
+/* Defino las variables en la raíz para compartirlas entre la cabecera,
+   el contenido principal y la columna lateral del CV. */
+:root {
+    /* Mantengo los tres colores de la tarjeta y el portfolio para que
+       se reconozca la misma identidad en los tres proyectos. */
+    --carbon: #101010;
+    --cream: #f4f1e8;
+    --signal: #0047ff;
+
+    /* Aunque el fondo y la columna lateral comparten el tono crema,
+       separo sus usos para poder cambiar uno sin afectar al otro. */
+    --fondo: var(--cream);
+    --papel: #ffffff;
+    --fondo-lateral: var(--cream);
+    --texto: var(--carbon);
+    --texto-secundario: #525252;
+    --acento: var(--signal);
+    --sobre-acento: #ffffff;
+    --separador: #d4d4d4;
+
+    /* Reservo Space Grotesk para los títulos, Geist para la lectura
+       e IBM Plex Mono para fechas y tecnologías. Si falla la descarga,
+       el navegador recurre a las fuentes del sistema. */
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-text: "Geist", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* El nombre crece con el ancho de la pantalla dentro de dos límites.
+       El interlineado más amplio del cuerpo facilita leer los logros. */
+    --tam-nombre: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+    --tam-seccion: 1.5rem;
+    --tam-subtitulo: 1.125rem;
+    --tam-texto: 1rem;
+    --tam-detalle: 0.875rem;
+    --interlineado-titulo: 1.15;
+    --interlineado-texto: 1.55;
+
+    /* Uso pasos de un cuarto de rem para que los espacios entre fechas,
+       puestos y secciones crezcan con el tamaño de letra del navegador. */
+    --espacio-1: 0.25rem;
+    --espacio-2: 0.5rem;
+    --espacio-3: 0.75rem;
+    --espacio-4: 1rem;
+    --espacio-6: 1.5rem;
+    --espacio-8: 2rem;
+    --espacio-12: 3rem;
+}
+
+/* 2. Reset y estilos base */
+
+/* Incluyo el relleno y el borde en el ancho de cada caja para que
+   no se salga de su columna al añadir espacio interior. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Quito los márgenes que añade el navegador para controlar la separación
+   entre títulos, párrafos y listas con la misma escala de espaciado. */
+body, h1, h2, h3, p, ul, dl, dd {
+    margin: 0;
+}
+
+/* Conservo las viñetas para distinguir los logros de cada puesto y
+   reduzco la sangría para dejar más sitio al texto en el móvil. */
+ul {
+    padding-inline-start: var(--espacio-6);
+}
+
+/* La foto puede encogerse si falta espacio sin perder su proporción. */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Uso Geist para la lectura y permito partir cadenas largas, como el
+   correo, cuando no quepan en una línea. */
+body {
+    color: var(--texto);
+    font-family: var(--font-text);
+    font-size: var(--tam-texto);
+    line-height: var(--interlineado-texto);
+    overflow-wrap: anywhere;
+}
+
+/* Comparto la tipografía y un interlineado más compacto para que un
+   título de dos líneas se siga leyendo como una unidad. */
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: var(--interlineado-titulo);
+}
+
+/* El nombre aprovecha el espacio disponible sin crecer indefinidamente. */
+h1 {
+    font-size: var(--tam-nombre);
+}
+
+/* El azul ayuda a localizar los apartados al recorrer el CV. */
+h2 {
+    color: var(--acento);
+    font-size: var(--tam-seccion);
+    margin-block-end: var(--espacio-3);
+}
+
+/* Los puestos, proyectos y estudios quedan un nivel por debajo
+   de los títulos de sección. */
+h3 {
+    font-size: var(--tam-subtitulo);
+    font-weight: 600;
+}
+
+/* Las cifras de las fechas ocupan el mismo ancho para facilitar
+   la comparación entre periodos. */
+time {
+    font-family: var(--font-mono);
+    font-size: var(--tam-detalle);
+    color: var(--texto-secundario);
+}
+
+/* Evito la cursiva predeterminada en los datos de contacto. */
+address {
+    font-style: normal;
+}
+
+/* Mantengo el subrayado para reconocer los enlaces sin depender del color. */
+a {
+    color: var(--acento);
+    text-underline-offset: 0.18em;
+}
+
+/* Separo el contorno del texto para identificar el enlace activo al tabular. */
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* 3. Distribución del CV en pantalla */
+
+/* El papel y sus márgenes cambian al imprimir, así que limito esta
+   cuadrícula al navegador y mantengo el orden de lectura del HTML. */
+@media screen {
+    /* Dejo el fondo crema fuera de la hoja y reduzco el margen exterior
+       en móvil para aprovechar el ancho disponible. */
+    html {
+        background-color: var(--fondo);
+        padding: clamp(var(--espacio-2), 3vw, var(--espacio-8));
+    }
+
+    /* El propio body agrupa la cabecera y las dos zonas de contenido.
+       Limito su ancho para que las líneas no se alarguen en monitores grandes. */
+    body {
+        --margen-interior: clamp(var(--espacio-4), 3.5vw, var(--espacio-12));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 70rem;
+        margin-inline: auto;
+        padding: var(--margen-interior);
+        gap: var(--margen-interior);
+        background-color: var(--papel);
+    }
+
+    /* La cabecera ocupa todas las columnas, incluso cuando la pantalla
+       permite colocar la formación al lado de la experiencia. */
+    header {
+        grid-column: 1 / -1;
+        padding-block-end: var(--espacio-6);
+        border-block-end: 1px solid var(--separador);
+    }
+
+    /* Distingo la información complementaria con un fondo propio.
+       En móvil este bloque aparece después de los proyectos. */
+    aside {
+        background-color: var(--fondo-lateral);
+        padding: clamp(var(--espacio-4), 2.5vw, var(--espacio-8));
+    }
+
+    /* Grid separa las zonas principales. Dentro de cada una dejo
+       espacio solo entre secciones o artículos consecutivos. */
+    section + section, article + article {
+        margin-block-start: var(--espacio-6);
+    }
+}
+
+/* A partir de 52 rem hay sitio para leer las dos columnas sin estrechar
+   demasiado los nombres de las titulaciones y las áreas técnicas. */
+@media screen and (min-width: 52rem) {
+    /* Reparto el espacio libre en proporción 2 a 1. El mínimo de cero
+       permite que un enlace largo se parta dentro de su columna. */
+    body {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+/* 4. Cabecera en pantalla */
+
+/* En móvil centro la identidad y los enlaces bajo la foto para que
+   el nombre pueda aprovechar todo el ancho de la hoja. */
+@media screen {
+    /* Mantengo juntos el retrato y los datos aunque el nombre ocupe dos líneas. */
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-items: center;
+        gap: var(--espacio-4);
+        text-align: center;
+    }
+
+    /* El pequeño margen blanco separa el retrato del aro azul de la tarjeta. */
+    header img {
+        width: clamp(6.5rem, 13vw, 9rem);
+        border: 3px solid var(--acento);
+        border-radius: 50%;
+        padding: var(--espacio-1);
+    }
+
+    /* Equilibro las líneas del nombre si el ancho obliga a partirlo. */
+    h1 {
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+    }
+
+    /* Dibujo el punto de marca sin añadir puntuación al nombre del CV. */
+    h1::after {
+        content: "";
+        display: inline-block;
+        width: 0.16em;
+        aspect-ratio: 1;
+        margin-inline-start: 0.05em;
+        border-radius: 50%;
+        background-color: var(--acento);
+    }
+
+    /* La tipografía técnica distingue el rol de los demás textos del CV. */
+    header p {
+        margin-block-start: var(--espacio-2);
+        font-family: var(--font-mono);
+        font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+        text-wrap: balance;
+    }
+
+    /* Repito el cuadrado azul que identifica el rol en la tarjeta digital. */
+    header p::before {
+        content: "";
+        display: inline-block;
+        width: 0.55em;
+        aspect-ratio: 1;
+        background-color: var(--acento);
+        margin-inline-end: var(--espacio-2);
+        vertical-align: 0.08em;
+    }
+
+    /* Permito que los contactos pasen a otra fila antes de salirse de la hoja. */
+    address ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: var(--espacio-4);
+        margin-block-start: var(--espacio-2);
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Reservo una fila para el correo, el dato más largo de la lista. */
+    address li:first-child {
+        flex-basis: 100%;
+    }
+
+    /* Amplío la zona pulsable y mantengo el subrayado de los estilos base. */
+    address a {
+        display: inline-block;
+        padding-block: var(--espacio-2);
+        font-size: var(--tam-detalle);
+        font-weight: 500;
+    }
+}
+
+/* Cuando caben el retrato y los datos en paralelo, alineo la cabecera
+   con el inicio de la columna principal. */
+@media screen and (min-width: 44rem) {
+    /* La primera columna se ajusta al retrato y la segunda recibe el resto. */
+    header {
+        grid-template-columns: auto minmax(0, 1fr);
+        justify-items: start;
+        gap: var(--espacio-8);
+        text-align: left;
+    }
+
+    /* Alineo los enlaces con el nombre aunque necesiten varias líneas. */
+    address ul {
+        justify-content: flex-start;
+        column-gap: var(--espacio-6);
+    }
+
+    /* El correo comparte fila con los perfiles cuando hay espacio suficiente. */
+    address li:first-child {
+        flex-basis: auto;
+    }
+}
+
+/* 5. Perfil y trayectoria profesional */
+
+/* Dejo los adornos de la línea de tiempo fuera de la versión impresa. */
+@media screen {
+    /* Doy algo más de aire a la presentación y evito palabras sueltas
+       al final del párrafo cuando el navegador puede redistribuirlas. */
+    .perfil p {
+        font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+        line-height: 1.65;
+        text-wrap: pretty;
+    }
+
+    /* Destaco el alcance del proyecto sin cambiar de tipografía. */
+    .perfil strong {
+        color: var(--acento);
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Marco el inicio de la trayectoria y de los proyectos con el mismo
+       separador para distinguir los tres apartados principales. */
+    .experiencia, .proyectos {
+        margin-block-start: var(--espacio-8);
+        padding-block-start: var(--espacio-6);
+        border-block-start: 1px solid var(--separador);
+    }
+
+    /* Cada puesto sirve de referencia para colocar su punto y el tramo
+       de línea que lo une con el siguiente, aunque cambie la altura. */
+    .experiencia article {
+        position: relative;
+        margin-block-start: var(--espacio-6);
+        padding-inline-start: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    /* Prolongo el trazo hasta el centro del próximo punto. El último
+       empleo cierra el recorrido y por eso no necesita otro tramo. */
+    .experiencia article:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0.375rem;
+        inset-block-start: 0.625rem;
+        height: calc(100% + var(--espacio-6));
+        border-inline-start: 1px solid var(--separador);
+    }
+
+    /* Alineo el círculo con la primera línea del cargo y cubro el trazo
+       que pasa por detrás para que el marcador quede limpio. */
+    .experiencia article::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 0.25rem;
+        width: 0.8125rem;
+        aspect-ratio: 1;
+        border: 2px solid var(--acento);
+        border-radius: 50%;
+        background-color: var(--papel);
+    }
+
+    /* El círculo lleno señala el comienzo de la trayectoria en orden inverso. */
+    .experiencia article:first-of-type::after {
+        background-color: var(--acento);
+    }
+
+    /* Sitúo la empresa junto al cargo y le doy menos peso que al título. */
+    .experiencia h3 + p {
+        margin-block-start: var(--espacio-1);
+        font-weight: 500;
+    }
+
+    /* Mantengo las fechas y las aclaraciones del periodo en el mismo estilo. */
+    .periodo {
+        font: var(--tam-detalle) / 1.55 var(--font-mono);
+        color: var(--texto-secundario);
+        text-wrap: balance;
+    }
+
+    /* Dejo espacio entre los datos del puesto y los logros sin duplicar
+       la sangría que ya aporta la línea de tiempo. */
+    .experiencia ul {
+        margin-block-start: var(--espacio-3);
+        padding-inline-start: var(--espacio-4);
+    }
+
+    /* Separo los logros para distinguir cada aportación aunque ocupe varias líneas. */
+    .experiencia li + li {
+        margin-block-start: var(--espacio-2);
+    }
+
+    /* Uso el azul de la cabecera para guiar la lectura de las viñetas. */
+    .experiencia li::marker {
+        color: var(--acento);
+    }
+}
+
+/* 6. Proyectos destacados */
+
+/* En pantalla agrupo las herramientas y los enlaces de cada proyecto.
+   Al imprimir, los enlaces necesitarán una presentación propia. */
+@media screen {
+    /* Separo los dos proyectos sin encerrar cada uno en una tarjeta. */
+    .proyectos article + article {
+        padding-block-start: var(--espacio-6);
+        border-block-start: 1px solid var(--separador);
+    }
+
+    /* Si el título ocupa dos líneas, reparto las palabras entre ambas. */
+    .proyectos h3 {
+        text-wrap: balance;
+    }
+
+    /* Cada tecnología pasa entera a la línea siguiente cuando falta espacio. */
+    .tecnologias {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--espacio-1);
+        margin-block: var(--espacio-3);
+        padding: 0;
+        list-style: none;
+    }
+
+    /* El fondo crema y la letra monoespaciada distinguen las herramientas
+       de los logros que se leen a continuación. */
+    .tecnologias li {
+        background-color: var(--cream);
+        font: var(--tam-detalle) / 1.4 var(--font-mono);
+        padding: var(--espacio-1) var(--espacio-2);
+        border-radius: var(--espacio-1);
+    }
+
+    /* Mantengo las viñetas azules de la experiencia solo en los logros. */
+    .proyectos ul:not(.tecnologias) li::marker {
+        color: var(--acento);
+    }
+
+    /* Los enlaces pueden ocupar dos filas sin separar el texto de cada uno. */
+    .enlaces-proyecto {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--espacio-2) var(--espacio-4);
+        margin-block-start: var(--espacio-3);
+        font-size: var(--tam-detalle);
+        font-weight: 500;
+    }
+
+    /* Amplío la zona de contacto alrededor del texto en pantallas táctiles. */
+    .enlaces-proyecto a {
+        padding-block: var(--espacio-2);
+    }
+
+    /* Destaco la demo como primera opción y dejo el código como enlace de texto. */
+    .enlaces-proyecto a:first-child {
+        background-color: var(--acento);
+        color: var(--sobre-acento);
+        padding-inline: var(--espacio-4);
+        border-radius: var(--espacio-1);
+        text-decoration: none;
+    }
+
+    /* El contorno blanco de la demo se perdería sobre la hoja blanca. */
+    .enlaces-proyecto a:first-child:focus-visible {
+        outline-color: var(--acento);
+    }
+}
+
+/* 7. Formación, habilidades e idiomas */
+
+/* Adapto el contenido al espacio de la columna lateral. En móvil se
+   conserva el mismo orden cuando el bloque pasa debajo de los proyectos. */
+@media screen {
+    /* Evito que el fondo crema se prolongue hasta el final de la hoja
+       si la experiencia y los proyectos ocupan más líneas. */
+    aside {
+        align-self: start;
+    }
+
+    /* Los separadores ayudan a localizar cada apartado sobre el fondo común. */
+    aside section + section {
+        border-block-start: 1px solid var(--separador);
+        padding-block-start: var(--espacio-6);
+    }
+
+    /* Equilibro las líneas de los títulos largos en la columna estrecha. */
+    aside h2 {
+        font-size: 1.375rem;
+        line-height: 1.2;
+        text-wrap: balance;
+        margin-block-end: var(--espacio-4);
+    }
+
+    /* Uso el mismo peso para identificar titulaciones, áreas e idiomas. */
+    aside h3, aside dt {
+        font: 600 var(--tam-texto) / 1.3 var(--font-display);
+        text-wrap: balance;
+    }
+
+    /* Aprovecho todo el ancho para los títulos de los estudios. */
+    .formacion ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Agrupo cada centro con sus fechas y dejo más aire entre titulaciones. */
+    .formacion li + li {
+        margin-block-start: var(--espacio-4);
+    }
+
+    /* El centro queda en segundo plano respecto al nombre de los estudios. */
+    .formacion h3 + p {
+        margin-block-start: var(--espacio-1);
+        font-size: var(--tam-detalle);
+    }
+
+    /* Destaco los estudios que sigo cursando sin separar las dos palabras. */
+    .formacion strong {
+        color: var(--acento);
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Acerco cada grupo de herramientas a su categoría y lo separo de la siguiente. */
+    .habilidades .tecnologias {
+        margin-block: var(--espacio-2) var(--espacio-4);
+    }
+
+    /* Invierto los colores de las etiquetas de proyectos sobre el fondo crema. */
+    .habilidades li {
+        background-color: var(--papel);
+    }
+
+    /* Alineo cada idioma con su nivel y reservo la fila inferior para
+       el certificado o la estancia en el extranjero. */
+    .idiomas dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: var(--espacio-1) var(--espacio-2);
+    }
+
+    /* Distingo los niveles con el mismo azul que identifica las secciones. */
+    .idiomas dt + dd {
+        background-color: var(--acento);
+        color: var(--sobre-acento);
+        font: var(--tam-detalle) / 1.4 var(--font-mono);
+        padding: var(--espacio-1) var(--espacio-2);
+        border-radius: var(--espacio-1);
+        justify-self: end;
+    }
+
+    /* Las acreditaciones disponen del ancho completo, también en móvil. */
+    .idiomas dd + dd {
+        grid-column: 1 / -1;
+        font-size: var(--tam-detalle);
+        color: var(--texto-secundario);
+    }
+
+    /* Dejo el mismo espacio antes de cada pareja de idioma y nivel. */
+    .idiomas dt:not(:first-child), .idiomas dt:not(:first-child) + dd {
+        margin-block-start: var(--espacio-3);
+    }
+}
