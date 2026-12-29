@@ -136,17 +136,59 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* Reservo el fondo crema y los márgenes exteriores para la pantalla.
-   En papel el espacio disponible dependerá de los márgenes de impresión. */
+/* 3. Distribución del CV en pantalla */
+
+/* El papel y sus márgenes cambian al imprimir, así que limito esta
+   cuadrícula al navegador y mantengo el orden de lectura del HTML. */
 @media screen {
-    /* Dejo aire alrededor del contenido incluso en pantallas estrechas. */
-    body {
+    /* Dejo el fondo crema fuera de la hoja y reduzco el margen exterior
+       en móvil para aprovechar el ancho disponible. */
+    html {
         background-color: var(--fondo);
-        padding: var(--espacio-4);
+        padding: clamp(var(--espacio-2), 3vw, var(--espacio-8));
     }
 
-    /* Separo los bloques consecutivos sin añadir huecos antes del primero. */
-    body > * + *, section + section, article + article {
+    /* El propio body agrupa la cabecera y las dos zonas de contenido.
+       Limito su ancho para que las líneas no se alarguen en monitores grandes. */
+    body {
+        --margen-interior: clamp(var(--espacio-4), 3.5vw, var(--espacio-12));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 70rem;
+        margin-inline: auto;
+        padding: var(--margen-interior);
+        gap: var(--margen-interior);
+        background-color: var(--papel);
+    }
+
+    /* La cabecera ocupa todas las columnas, incluso cuando la pantalla
+       permite colocar la formación al lado de la experiencia. */
+    header {
+        grid-column: 1 / -1;
+        padding-block-end: var(--espacio-6);
+        border-block-end: 1px solid var(--separador);
+    }
+
+    /* Distingo la información complementaria con un fondo propio.
+       En móvil este bloque aparece después de los proyectos. */
+    aside {
+        background-color: var(--fondo-lateral);
+        padding: clamp(var(--espacio-4), 2.5vw, var(--espacio-8));
+    }
+
+    /* Grid separa las zonas principales. Dentro de cada una dejo
+       espacio solo entre secciones o artículos consecutivos. */
+    section + section, article + article {
         margin-block-start: var(--espacio-6);
+    }
+}
+
+/* A partir de 52 rem hay sitio para leer las dos columnas sin estrechar
+   demasiado los nombres de las titulaciones y las áreas técnicas. */
+@media screen and (min-width: 52rem) {
+    /* Reparto el espacio libre en proporción 2 a 1. El mínimo de cero
+       permite que un enlace largo se parta dentro de su columna. */
+    body {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
 }
