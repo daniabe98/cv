@@ -45,3 +45,108 @@
     --espacio-8: 2rem;
     --espacio-12: 3rem;
 }
+
+/* 2. Reset y estilos base */
+
+/* Incluyo el relleno y el borde en el ancho de cada caja para que
+   no se salga de su columna al añadir espacio interior. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Quito los márgenes que añade el navegador para controlar la separación
+   entre títulos, párrafos y listas con la misma escala de espaciado. */
+body, h1, h2, h3, p, ul, dl, dd {
+    margin: 0;
+}
+
+/* Conservo las viñetas para distinguir los logros de cada puesto y
+   reduzco la sangría para dejar más sitio al texto en el móvil. */
+ul {
+    padding-inline-start: var(--espacio-6);
+}
+
+/* La foto puede encogerse si falta espacio sin perder su proporción. */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Uso Geist para la lectura y permito partir cadenas largas, como el
+   correo, cuando no quepan en una línea. */
+body {
+    color: var(--texto);
+    font-family: var(--font-text);
+    font-size: var(--tam-texto);
+    line-height: var(--interlineado-texto);
+    overflow-wrap: anywhere;
+}
+
+/* Comparto la tipografía y un interlineado más compacto para que un
+   título de dos líneas se siga leyendo como una unidad. */
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: var(--interlineado-titulo);
+}
+
+/* El nombre aprovecha el espacio disponible sin crecer indefinidamente. */
+h1 {
+    font-size: var(--tam-nombre);
+}
+
+/* El azul ayuda a localizar los apartados al recorrer el CV. */
+h2 {
+    color: var(--acento);
+    font-size: var(--tam-seccion);
+    margin-block-end: var(--espacio-3);
+}
+
+/* Los puestos, proyectos y estudios quedan un nivel por debajo
+   de los títulos de sección. */
+h3 {
+    font-size: var(--tam-subtitulo);
+    font-weight: 600;
+}
+
+/* Las cifras de las fechas ocupan el mismo ancho para facilitar
+   la comparación entre periodos. */
+time {
+    font-family: var(--font-mono);
+    font-size: var(--tam-detalle);
+    color: var(--texto-secundario);
+}
+
+/* Evito la cursiva predeterminada en los datos de contacto. */
+address {
+    font-style: normal;
+}
+
+/* Mantengo el subrayado para reconocer los enlaces sin depender del color. */
+a {
+    color: var(--acento);
+    text-underline-offset: 0.18em;
+}
+
+/* Separo el contorno del texto para identificar el enlace activo al tabular. */
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Reservo el fondo crema y los márgenes exteriores para la pantalla.
+   En papel el espacio disponible dependerá de los márgenes de impresión. */
+@media screen {
+    /* Dejo aire alrededor del contenido incluso en pantallas estrechas. */
+    body {
+        background-color: var(--fondo);
+        padding: var(--espacio-4);
+    }
+
+    /* Separo los bloques consecutivos sin añadir huecos antes del primero. */
+    body > * + *, section + section, article + article {
+        margin-block-start: var(--espacio-6);
+    }
+}
