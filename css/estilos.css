@@ -1,0 +1,47 @@
+/* Defino las variables en la raíz para compartirlas entre la cabecera,
+   el contenido principal y la columna lateral del CV. */
+:root {
+    /* Mantengo los tres colores de la tarjeta y el portfolio para que
+       se reconozca la misma identidad en los tres proyectos. */
+    --carbon: #101010;
+    --cream: #f4f1e8;
+    --signal: #0047ff;
+
+    /* Aunque el fondo y la columna lateral comparten el tono crema,
+       separo sus usos para poder cambiar uno sin afectar al otro. */
+    --fondo: var(--cream);
+    --papel: #ffffff;
+    --fondo-lateral: var(--cream);
+    --texto: var(--carbon);
+    --texto-secundario: #525252;
+    --acento: var(--signal);
+    --sobre-acento: #ffffff;
+    --separador: #d4d4d4;
+
+    /* Reservo Space Grotesk para los títulos, Geist para la lectura
+       e IBM Plex Mono para fechas y tecnologías. Si falla la descarga,
+       el navegador recurre a las fuentes del sistema. */
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-text: "Geist", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* El nombre crece con el ancho de la pantalla dentro de dos límites.
+       El interlineado más amplio del cuerpo facilita leer los logros. */
+    --tam-nombre: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+    --tam-seccion: 1.5rem;
+    --tam-subtitulo: 1.125rem;
+    --tam-texto: 1rem;
+    --tam-detalle: 0.875rem;
+    --interlineado-titulo: 1.15;
+    --interlineado-texto: 1.55;
+
+    /* Uso pasos de un cuarto de rem para que los espacios entre fechas,
+       puestos y secciones crezcan con el tamaño de letra del navegador. */
+    --espacio-1: 0.25rem;
+    --espacio-2: 0.5rem;
+    --espacio-3: 0.75rem;
+    --espacio-4: 1rem;
+    --espacio-6: 1.5rem;
+    --espacio-8: 2rem;
+    --espacio-12: 3rem;
+}
