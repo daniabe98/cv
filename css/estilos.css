@@ -319,9 +319,9 @@ a:focus-visible {
         white-space: nowrap;
     }
 
-    /* Separo el resumen de la trayectoria para que se distinga dónde
-       empieza la lectura cronológica de los puestos. */
-    .experiencia {
+    /* Marco el inicio de la trayectoria y de los proyectos con el mismo
+       separador para distinguir los tres apartados principales. */
+    .experiencia, .proyectos {
         margin-block-start: var(--espacio-8);
         padding-block-start: var(--espacio-6);
         border-block-start: 1px solid var(--separador);
@@ -393,5 +393,76 @@ a:focus-visible {
     /* Uso el azul de la cabecera para guiar la lectura de las viñetas. */
     .experiencia li::marker {
         color: var(--acento);
+    }
+}
+
+/* 6. Proyectos destacados */
+
+/* En pantalla agrupo las herramientas y los enlaces de cada proyecto.
+   Al imprimir, los enlaces necesitarán una presentación propia. */
+@media screen {
+    /* Separo los dos proyectos sin encerrar cada uno en una tarjeta. */
+    .proyectos article + article {
+        padding-block-start: var(--espacio-6);
+        border-block-start: 1px solid var(--separador);
+    }
+
+    /* Si el título ocupa dos líneas, reparto las palabras entre ambas. */
+    .proyectos h3 {
+        text-wrap: balance;
+    }
+
+    /* Cada tecnología pasa entera a la línea siguiente cuando falta espacio. */
+    .tecnologias {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--espacio-1);
+        margin-block: var(--espacio-3);
+        padding: 0;
+        list-style: none;
+    }
+
+    /* El fondo crema y la letra monoespaciada distinguen las herramientas
+       de los logros que se leen a continuación. */
+    .tecnologias li {
+        background-color: var(--cream);
+        font: var(--tam-detalle) / 1.4 var(--font-mono);
+        padding: var(--espacio-1) var(--espacio-2);
+        border-radius: var(--espacio-1);
+    }
+
+    /* Mantengo las viñetas azules de la experiencia solo en los logros. */
+    .proyectos ul:not(.tecnologias) li::marker {
+        color: var(--acento);
+    }
+
+    /* Los enlaces pueden ocupar dos filas sin separar el texto de cada uno. */
+    .enlaces-proyecto {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--espacio-2) var(--espacio-4);
+        margin-block-start: var(--espacio-3);
+        font-size: var(--tam-detalle);
+        font-weight: 500;
+    }
+
+    /* Amplío la zona de contacto alrededor del texto en pantallas táctiles. */
+    .enlaces-proyecto a {
+        padding-block: var(--espacio-2);
+    }
+
+    /* Destaco la demo como primera opción y dejo el código como enlace de texto. */
+    .enlaces-proyecto a:first-child {
+        background-color: var(--acento);
+        color: var(--sobre-acento);
+        padding-inline: var(--espacio-4);
+        border-radius: var(--espacio-1);
+        text-decoration: none;
+    }
+
+    /* El contorno blanco de la demo se perdería sobre la hoja blanca. */
+    .enlaces-proyecto a:first-child:focus-visible {
+        outline-color: var(--acento);
     }
 }
