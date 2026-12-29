@@ -466,3 +466,100 @@ a:focus-visible {
         outline-color: var(--acento);
     }
 }
+
+/* 7. Formación, habilidades e idiomas */
+
+/* Adapto el contenido al espacio de la columna lateral. En móvil se
+   conserva el mismo orden cuando el bloque pasa debajo de los proyectos. */
+@media screen {
+    /* Evito que el fondo crema se prolongue hasta el final de la hoja
+       si la experiencia y los proyectos ocupan más líneas. */
+    aside {
+        align-self: start;
+    }
+
+    /* Los separadores ayudan a localizar cada apartado sobre el fondo común. */
+    aside section + section {
+        border-block-start: 1px solid var(--separador);
+        padding-block-start: var(--espacio-6);
+    }
+
+    /* Equilibro las líneas de los títulos largos en la columna estrecha. */
+    aside h2 {
+        font-size: 1.375rem;
+        line-height: 1.2;
+        text-wrap: balance;
+        margin-block-end: var(--espacio-4);
+    }
+
+    /* Uso el mismo peso para identificar titulaciones, áreas e idiomas. */
+    aside h3, aside dt {
+        font: 600 var(--tam-texto) / 1.3 var(--font-display);
+        text-wrap: balance;
+    }
+
+    /* Aprovecho todo el ancho para los títulos de los estudios. */
+    .formacion ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Agrupo cada centro con sus fechas y dejo más aire entre titulaciones. */
+    .formacion li + li {
+        margin-block-start: var(--espacio-4);
+    }
+
+    /* El centro queda en segundo plano respecto al nombre de los estudios. */
+    .formacion h3 + p {
+        margin-block-start: var(--espacio-1);
+        font-size: var(--tam-detalle);
+    }
+
+    /* Destaco los estudios que sigo cursando sin separar las dos palabras. */
+    .formacion strong {
+        color: var(--acento);
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Acerco cada grupo de herramientas a su categoría y lo separo de la siguiente. */
+    .habilidades .tecnologias {
+        margin-block: var(--espacio-2) var(--espacio-4);
+    }
+
+    /* Invierto los colores de las etiquetas de proyectos sobre el fondo crema. */
+    .habilidades li {
+        background-color: var(--papel);
+    }
+
+    /* Alineo cada idioma con su nivel y reservo la fila inferior para
+       el certificado o la estancia en el extranjero. */
+    .idiomas dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: var(--espacio-1) var(--espacio-2);
+    }
+
+    /* Distingo los niveles con el mismo azul que identifica las secciones. */
+    .idiomas dt + dd {
+        background-color: var(--acento);
+        color: var(--sobre-acento);
+        font: var(--tam-detalle) / 1.4 var(--font-mono);
+        padding: var(--espacio-1) var(--espacio-2);
+        border-radius: var(--espacio-1);
+        justify-self: end;
+    }
+
+    /* Las acreditaciones disponen del ancho completo, también en móvil. */
+    .idiomas dd + dd {
+        grid-column: 1 / -1;
+        font-size: var(--tam-detalle);
+        color: var(--texto-secundario);
+    }
+
+    /* Dejo el mismo espacio antes de cada pareja de idioma y nivel. */
+    .idiomas dt:not(:first-child), .idiomas dt:not(:first-child) + dd {
+        margin-block-start: var(--espacio-3);
+    }
+}
