@@ -192,3 +192,110 @@ a:focus-visible {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
 }
+
+/* 4. Cabecera en pantalla */
+
+/* En móvil centro la identidad y los enlaces bajo la foto para que
+   el nombre pueda aprovechar todo el ancho de la hoja. */
+@media screen {
+    /* Mantengo juntos el retrato y los datos aunque el nombre ocupe dos líneas. */
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-items: center;
+        gap: var(--espacio-4);
+        text-align: center;
+    }
+
+    /* El pequeño margen blanco separa el retrato del aro azul de la tarjeta. */
+    header img {
+        width: clamp(6.5rem, 13vw, 9rem);
+        border: 3px solid var(--acento);
+        border-radius: 50%;
+        padding: var(--espacio-1);
+    }
+
+    /* Equilibro las líneas del nombre si el ancho obliga a partirlo. */
+    h1 {
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+    }
+
+    /* Dibujo el punto de marca sin añadir puntuación al nombre del CV. */
+    h1::after {
+        content: "";
+        display: inline-block;
+        width: 0.16em;
+        aspect-ratio: 1;
+        margin-inline-start: 0.05em;
+        border-radius: 50%;
+        background-color: var(--acento);
+    }
+
+    /* La tipografía técnica distingue el rol de los demás textos del CV. */
+    header p {
+        margin-block-start: var(--espacio-2);
+        font-family: var(--font-mono);
+        font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+        text-wrap: balance;
+    }
+
+    /* Repito el cuadrado azul que identifica el rol en la tarjeta digital. */
+    header p::before {
+        content: "";
+        display: inline-block;
+        width: 0.55em;
+        aspect-ratio: 1;
+        background-color: var(--acento);
+        margin-inline-end: var(--espacio-2);
+        vertical-align: 0.08em;
+    }
+
+    /* Permito que los contactos pasen a otra fila antes de salirse de la hoja. */
+    address ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: var(--espacio-4);
+        margin-block-start: var(--espacio-2);
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Reservo una fila para el correo, el dato más largo de la lista. */
+    address li:first-child {
+        flex-basis: 100%;
+    }
+
+    /* Amplío la zona pulsable y mantengo el subrayado de los estilos base. */
+    address a {
+        display: inline-block;
+        padding-block: var(--espacio-2);
+        font-size: var(--tam-detalle);
+        font-weight: 500;
+    }
+}
+
+/* Cuando caben el retrato y los datos en paralelo, alineo la cabecera
+   con el inicio de la columna principal. */
+@media screen and (min-width: 44rem) {
+    /* La primera columna se ajusta al retrato y la segunda recibe el resto. */
+    header {
+        grid-template-columns: auto minmax(0, 1fr);
+        justify-items: start;
+        gap: var(--espacio-8);
+        text-align: left;
+    }
+
+    /* Alineo los enlaces con el nombre aunque necesiten varias líneas. */
+    address ul {
+        justify-content: flex-start;
+        column-gap: var(--espacio-6);
+    }
+
+    /* El correo comparte fila con los perfiles cuando hay espacio suficiente. */
+    address li:first-child {
+        flex-basis: auto;
+    }
+}
