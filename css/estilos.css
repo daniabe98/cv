@@ -299,3 +299,99 @@ a:focus-visible {
         flex-basis: auto;
     }
 }
+
+/* 5. Perfil y trayectoria profesional */
+
+/* Dejo los adornos de la línea de tiempo fuera de la versión impresa. */
+@media screen {
+    /* Doy algo más de aire a la presentación y evito palabras sueltas
+       al final del párrafo cuando el navegador puede redistribuirlas. */
+    .perfil p {
+        font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+        line-height: 1.65;
+        text-wrap: pretty;
+    }
+
+    /* Destaco el alcance del proyecto sin cambiar de tipografía. */
+    .perfil strong {
+        color: var(--acento);
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Separo el resumen de la trayectoria para que se distinga dónde
+       empieza la lectura cronológica de los puestos. */
+    .experiencia {
+        margin-block-start: var(--espacio-8);
+        padding-block-start: var(--espacio-6);
+        border-block-start: 1px solid var(--separador);
+    }
+
+    /* Cada puesto sirve de referencia para colocar su punto y el tramo
+       de línea que lo une con el siguiente, aunque cambie la altura. */
+    .experiencia article {
+        position: relative;
+        margin-block-start: var(--espacio-6);
+        padding-inline-start: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    /* Prolongo el trazo hasta el centro del próximo punto. El último
+       empleo cierra el recorrido y por eso no necesita otro tramo. */
+    .experiencia article:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0.375rem;
+        inset-block-start: 0.625rem;
+        height: calc(100% + var(--espacio-6));
+        border-inline-start: 1px solid var(--separador);
+    }
+
+    /* Alineo el círculo con la primera línea del cargo y cubro el trazo
+       que pasa por detrás para que el marcador quede limpio. */
+    .experiencia article::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 0.25rem;
+        width: 0.8125rem;
+        aspect-ratio: 1;
+        border: 2px solid var(--acento);
+        border-radius: 50%;
+        background-color: var(--papel);
+    }
+
+    /* El círculo lleno señala el comienzo de la trayectoria en orden inverso. */
+    .experiencia article:first-of-type::after {
+        background-color: var(--acento);
+    }
+
+    /* Sitúo la empresa junto al cargo y le doy menos peso que al título. */
+    .experiencia h3 + p {
+        margin-block-start: var(--espacio-1);
+        font-weight: 500;
+    }
+
+    /* Mantengo las fechas y las aclaraciones del periodo en el mismo estilo. */
+    .periodo {
+        font: var(--tam-detalle) / 1.55 var(--font-mono);
+        color: var(--texto-secundario);
+        text-wrap: balance;
+    }
+
+    /* Dejo espacio entre los datos del puesto y los logros sin duplicar
+       la sangría que ya aporta la línea de tiempo. */
+    .experiencia ul {
+        margin-block-start: var(--espacio-3);
+        padding-inline-start: var(--espacio-4);
+    }
+
+    /* Separo los logros para distinguir cada aportación aunque ocupe varias líneas. */
+    .experiencia li + li {
+        margin-block-start: var(--espacio-2);
+    }
+
+    /* Uso el azul de la cabecera para guiar la lectura de las viñetas. */
+    .experiencia li::marker {
+        color: var(--acento);
+    }
+}
