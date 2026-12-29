@@ -44,6 +44,18 @@
     --espacio-6: 1.5rem;
     --espacio-8: 2rem;
     --espacio-12: 3rem;
+
+    /* Doy más tiempo a la entrada de los bloques que a la respuesta
+       de un enlace. El intervalo marca cuánto espero entre dos entradas. */
+    --duracion-entrada: 400ms;
+    --duracion-interaccion: 150ms;
+    --intervalo-entrada: 70ms;
+
+    /* La curva frena al final para que cada bloque se asiente sin rebote.
+       El recorrido corto evita desplazar demasiado el texto al leerlo. */
+    --curva-movimiento: cubic-bezier(0.2, 0, 0, 1);
+    --recorrido-entrada: 0.5rem;
+    --elevacion-enlace: 2px;
 }
 
 /* 2. Reset y estilos base */
