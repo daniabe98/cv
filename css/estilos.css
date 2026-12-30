@@ -15,6 +15,7 @@
     --texto: var(--carbon);
     --texto-secundario: #525252;
     --acento: var(--signal);
+    --acento-hover: #0038cc;
     --sobre-acento: #ffffff;
     --separador: #d4d4d4;
 
@@ -628,5 +629,46 @@ a:focus-visible {
     header:focus-within, .proyectos:focus-within {
         animation-duration: 0s;
         animation-delay: 0s;
+    }
+}
+
+/* 9. Respuesta de los enlaces y los botones de demostración */
+
+/* Limito la respuesta al puntero a dispositivos que permiten pasar
+   sobre un enlace sin pulsarlo, para que no quede marcada tras un toque. */
+@media screen and (hover: hover) {
+    /* Refuerzo el subrayado incluso si el usuario ha reducido el movimiento. */
+    a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    /* Los botones de las demos no llevan subrayado, así que oscurezco
+       su fondo para que también respondan sin necesidad de movimiento. */
+    .enlaces-proyecto a:first-child:hover {
+        background-color: var(--acento-hover);
+    }
+}
+
+/* La elevación es opcional. El contorno de teclado permanece visible
+   aunque el usuario prefiera que los enlaces se queden quietos. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Defino la transición en reposo para suavizar tanto la subida como
+       la vuelta al sitio sin mover el contenido que rodea al enlace. */
+    a {
+        transition: transform var(--duracion-interaccion) var(--curva-movimiento);
+    }
+
+    /* Al tabular, el enlace enfocado se eleva igual que con el ratón. */
+    a:focus-visible {
+        transform: translateY(calc(-1 * var(--elevacion-enlace)));
+    }
+
+    /* Solo activo la elevación al pasar el puntero si hay soporte para hover. */
+    @media (hover: hover) {
+        /* Uso el mismo recorrido que con el teclado para que el enlace
+           no salte si coinciden el puntero y el foco. */
+        a:hover {
+            transform: translateY(calc(-1 * var(--elevacion-enlace)));
+        }
     }
 }
