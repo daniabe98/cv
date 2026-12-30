@@ -672,3 +672,12 @@ a:focus-visible {
         }
     }
 }
+
+/* 10. Formato de impresión */
+
+/* Reservo 10 mm arriba y abajo y 12 mm a los lados. Así dispongo
+   de 186 × 277 mm para distribuir el CV dentro de una hoja A4. */
+@page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+}
