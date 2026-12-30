@@ -673,6 +673,12 @@ a:focus-visible {
     }
 }
 
+/* En la web basta con el nombre del enlace. Reservo la dirección
+   para quien vaya a consultar el CV impreso. */
+.en-papel {
+    display: none;
+}
+
 /* 10. Formato de impresión */
 
 /* Reservo 10 mm arriba y abajo y 12 mm a los lados. Así dispongo
@@ -771,14 +777,24 @@ a:focus-visible {
         font-size: 9pt;
     }
 
-    /* Dejo el usuario de GitHub y el dominio del portfolio visibles en papel. */
-    address a[href*="github.com"]::after {
-        content: " /daniabe98";
+    /* Reparto los cuatro contactos en dos filas para que el perfil de
+       LinkedIn tenga espacio y el portfolio no quede solo en otra línea. */
+    address ul {
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
     }
 
-    /* El dominio permite encontrar el portfolio sin pulsar el enlace. */
-    address a[href$="github.io/"]::after {
-        content: " daniabe98.github.io";
+    /* En papel sustituyo el título de cada enlace por su dirección corta.
+       El enlace conserva su destino completo al abrirlo desde el PDF. */
+    .en-pantalla {
+        display: none;
+    }
+
+    /* El contacto y los proyectos comparten el mismo formato de dirección. */
+    .en-papel {
+        display: inline;
     }
 
     /* El separador permite distinguir las columnas sin imprimir un fondo. */
