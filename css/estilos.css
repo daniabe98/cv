@@ -672,3 +672,221 @@ a:focus-visible {
         }
     }
 }
+
+/* En la web basta con el nombre del enlace. Reservo la dirección
+   para quien vaya a consultar el CV impreso. */
+.en-papel {
+    display: none;
+}
+
+/* 10. Formato de impresión */
+
+/* Reservo 10 mm arriba y abajo y 12 mm a los lados. Así dispongo
+   de 186 × 277 mm para distribuir el CV dentro de una hoja A4. */
+@page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+}
+
+/* 11. Estilos base para papel y PDF */
+
+/* Ajusto las medidas solo al imprimir para mantener el diseño de pantalla
+   y aprovechar el área que queda dentro de los márgenes de la hoja. */
+@media print {
+    /* Uso puntos para que el tamaño de letra no dependa del ancho de la
+       ventana. Reservo los 9 pt para las fechas y los datos secundarios. */
+    :root {
+        --tam-nombre: 20pt;
+        --tam-seccion: 12pt;
+        --tam-subtitulo: 10.5pt;
+        --tam-texto: 10pt;
+        --tam-detalle: 9pt;
+        --interlineado-texto: 1.25;
+    }
+
+    /* Dejo el papel en blanco y mantengo el azul en títulos y enlaces.
+       Los fondos decorativos y las animaciones solo existen en pantalla. */
+    body {
+        background: none;
+        print-color-adjust: exact;
+    }
+
+    /* En papel ya tenemos el documento, así que omito el acceso a la
+       descarga y conservo los enlaces de contacto y de los proyectos. */
+    a[download] {
+        display: none;
+    }
+
+    /* Separo los apartados sin consumir una línea completa entre ellos. */
+    article + article {
+        margin-block-start: 2.5mm;
+    }
+
+    /* Acerco el título al contenido que presenta para facilitar el recorrido. */
+    h2 {
+        margin-block-end: 1mm;
+    }
+
+    /* Reduzco la sangría para que los logros tengan más espacio en la hoja. */
+    ul {
+        padding-inline-start: 4mm;
+    }
+}
+
+/* 12. Distribución de la hoja A4 */
+@media print {
+    /* Reservo la columna ancha para los logros y la estrecha para los
+       datos de consulta. La altura depende del contenido, sin recortes. */
+    body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 60mm;
+        gap: 4mm 6mm;
+    }
+
+    /* La foto y los datos de contacto comparten la misma franja superior. */
+    header {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 5mm;
+        border-bottom: 0.5mm solid var(--acento);
+        padding-bottom: 3mm;
+    }
+
+    /* Ajusto el retrato al alto del nombre, el rol y los enlaces. */
+    header img {
+        width: 23mm;
+        border-radius: 50%;
+        border: 0.5mm solid var(--acento);
+        padding: 0.6mm;
+    }
+
+    /* Distingo el rol del nombre y de los datos de contacto. */
+    header p {
+        font: 10pt var(--font-mono);
+        margin-block: 0.8mm 1.5mm;
+    }
+
+    /* Los enlaces se leen de izquierda a derecha sin ocupar una fila cada uno. */
+    address ul, .enlaces-proyecto {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1mm 4mm;
+        list-style: none;
+        padding: 0;
+        font-size: 9pt;
+    }
+
+    /* Reparto los cuatro contactos en dos filas para que el perfil de
+       LinkedIn tenga espacio y el portfolio no quede solo en otra línea. */
+    address ul {
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+    }
+
+    /* En papel sustituyo el título de cada enlace por su dirección corta.
+       El enlace conserva su destino completo al abrirlo desde el PDF. */
+    .en-pantalla {
+        display: none;
+    }
+
+    /* El contacto y los proyectos comparten el mismo formato de dirección. */
+    .en-papel {
+        display: inline;
+    }
+
+    /* El separador permite distinguir las columnas sin imprimir un fondo. */
+    aside {
+        border-inline-start: 0.25mm solid var(--separador);
+        padding-inline-start: 4mm;
+    }
+
+    /* Dejo las viñetas para los logros y aprovecho el ancho del lateral. */
+    aside ul, .tecnologias {
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Agrupo las tecnologías como texto corrido en lugar de una fila por etiqueta. */
+    .tecnologias li {
+        display: inline;
+    }
+
+    /* Separo los nombres sin añadir un punto después del último. */
+    .tecnologias li:not(:last-child)::after {
+        content: " ·";
+        color: var(--acento);
+    }
+
+    /* Evito que el salto de hoja separe los datos de un mismo puesto. */
+    article, header, aside section {
+        break-inside: avoid;
+    }
+
+    /* El espacio entre apartados marca un cambio de tema. */
+    section + section {
+        margin-block-start: 3mm;
+    }
+
+    /* Agrupo el puesto y el organismo en la misma línea. */
+    .experiencia h3, .experiencia h3 + p {
+        display: inline;
+    }
+
+    /* La raya separa el cargo de la empresa sin modificar el texto de pantalla. */
+    .experiencia h3 + p::before {
+        content: "— ";
+    }
+
+    /* Reduzco el protagonismo de fechas y herramientas frente a los logros. */
+    .periodo, .proyectos .tecnologias {
+        font-size: 9pt;
+        color: var(--texto-secundario);
+        margin-block: 0.5mm;
+    }
+
+    /* Mantengo los enlaces cerca de su proyecto. */
+    .enlaces-proyecto {
+        margin-top: 0.7mm;
+    }
+
+    /* Uso el azul de la cabecera para las viñetas de los logros. */
+    main li::marker {
+        color: var(--acento);
+    }
+
+    /* Las categorías y los idiomas destacan sobre sus descripciones. */
+    dt {
+        font: 600 10pt var(--font-display);
+        margin-bottom: 0.5mm;
+    }
+
+    /* Las titulaciones y grupos de habilidades necesitan espacio entre sí. */
+    dd + dt, .formacion li + li {
+        margin-top: 3mm;
+    }
+
+    /* El nivel queda alineado a la derecha del idioma correspondiente. */
+    .idiomas dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+    }
+
+    /* Identifico el nivel sin depender de un fondo de color. */
+    .idiomas dt + dd {
+        color: var(--acento);
+        justify-self: end;
+    }
+
+    /* El nivel acompaña a su idioma después de cada separación. */
+    .idiomas dd + dt + dd {
+        margin-top: 3mm;
+    }
+
+    /* Las acreditaciones aprovechan todo el ancho del lateral. */
+    .idiomas dd + dd {
+        grid-column: 1 / -1;
+    }
+}
