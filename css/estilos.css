@@ -15,6 +15,7 @@
     --texto: var(--carbon);
     --texto-secundario: #525252;
     --acento: var(--signal);
+    --acento-hover: #0038cc;
     --sobre-acento: #ffffff;
     --separador: #d4d4d4;
 
@@ -44,6 +45,18 @@
     --espacio-6: 1.5rem;
     --espacio-8: 2rem;
     --espacio-12: 3rem;
+
+    /* Doy más tiempo a la entrada de los bloques que a la respuesta
+       de un enlace. El intervalo marca cuánto espero entre dos entradas. */
+    --duracion-entrada: 400ms;
+    --duracion-interaccion: 150ms;
+    --intervalo-entrada: 70ms;
+
+    /* La curva frena al final para que cada bloque se asiente sin rebote.
+       El recorrido corto evita desplazar demasiado el texto al leerlo. */
+    --curva-movimiento: cubic-bezier(0.2, 0, 0, 1);
+    --recorrido-entrada: 0.5rem;
+    --elevacion-enlace: 2px;
 }
 
 /* 2. Reset y estilos base */
@@ -561,5 +574,101 @@ a:focus-visible {
     /* Dejo el mismo espacio antes de cada pareja de idioma y nivel. */
     .idiomas dt:not(:first-child), .idiomas dt:not(:first-child) + dd {
         margin-block-start: var(--espacio-3);
+    }
+}
+
+/* 8. Entrada escalonada */
+
+/* Parto del CV visible y solo activo el movimiento en pantalla si el
+   usuario no ha pedido reducirlo. Así también se imprime completo. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Comparto la misma entrada para que los bloques sigan el orden de lectura. */
+    @keyframes entrada-cv {
+        /* El bloque empieza algo más abajo sin desplazar a sus vecinos. */
+        from {
+            opacity: 0;
+            transform: translateY(var(--recorrido-entrada));
+        }
+
+        /* Al terminar recupera su posición y opacidad habituales. */
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    /* Con backwards cada bloque espera en el primer fotograma durante
+       su retraso. La cabecera arranca en cuanto se carga la hoja. */
+    header, .perfil, .experiencia, .proyectos, aside {
+        animation: entrada-cv var(--duracion-entrada) var(--curva-movimiento) backwards;
+    }
+
+    /* El perfil sigue a la cabecera tras el primer intervalo. */
+    .perfil {
+        animation-delay: var(--intervalo-entrada);
+    }
+
+    /* Calculo el resto de retrasos a partir del mismo intervalo para
+       mantener el ritmo si cambio su duración. */
+    .experiencia {
+        animation-delay: calc(2 * var(--intervalo-entrada));
+    }
+
+    /* Los proyectos completan la lectura de la columna principal. */
+    .proyectos {
+        animation-delay: calc(3 * var(--intervalo-entrada));
+    }
+
+    /* La formación y las competencias entran juntas al final. */
+    aside {
+        animation-delay: calc(4 * var(--intervalo-entrada));
+    }
+
+    /* Si alguien pulsa Tab durante la entrada, muestro de inmediato
+       el bloque que contiene el enlace enfocado sin reiniciar la secuencia. */
+    header:focus-within, .proyectos:focus-within {
+        animation-duration: 0s;
+        animation-delay: 0s;
+    }
+}
+
+/* 9. Respuesta de los enlaces y los botones de demostración */
+
+/* Limito la respuesta al puntero a dispositivos que permiten pasar
+   sobre un enlace sin pulsarlo, para que no quede marcada tras un toque. */
+@media screen and (hover: hover) {
+    /* Refuerzo el subrayado incluso si el usuario ha reducido el movimiento. */
+    a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    /* Los botones de las demos no llevan subrayado, así que oscurezco
+       su fondo para que también respondan sin necesidad de movimiento. */
+    .enlaces-proyecto a:first-child:hover {
+        background-color: var(--acento-hover);
+    }
+}
+
+/* La elevación es opcional. El contorno de teclado permanece visible
+   aunque el usuario prefiera que los enlaces se queden quietos. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Defino la transición en reposo para suavizar tanto la subida como
+       la vuelta al sitio sin mover el contenido que rodea al enlace. */
+    a {
+        transition: transform var(--duracion-interaccion) var(--curva-movimiento);
+    }
+
+    /* Al tabular, el enlace enfocado se eleva igual que con el ratón. */
+    a:focus-visible {
+        transform: translateY(calc(-1 * var(--elevacion-enlace)));
+    }
+
+    /* Solo activo la elevación al pasar el puntero si hay soporte para hover. */
+    @media (hover: hover) {
+        /* Uso el mismo recorrido que con el teclado para que el enlace
+           no salte si coinciden el puntero y el foco. */
+        a:hover {
+            transform: translateY(calc(-1 * var(--elevacion-enlace)));
+        }
     }
 }
